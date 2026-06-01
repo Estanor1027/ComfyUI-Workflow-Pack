@@ -1,15 +1,20 @@
 """
-暗色提取 - ComfyUI 自定义节点插件
+自定义节点插件
 
-从输入图像中提取暗部区域的平均颜色，输出 R/G/B 值和 HEX 色值。
+包含：
+- 暗部取色描边 (DarkColorStroke)：输入带透明通道的图像，按规则取色后生成描边图像
+- 保存透明PNG (SaveImageWithAlpha)：把图像 + alpha 保存为带透明通道的 PNG
 """
 
-from .dark_color_node import DarkColorNode
+from .stroke_node import DarkColorStroke
+from .save_image_alpha import SaveImageWithAlpha
 
 NODE_CLASS_MAPPINGS = {
-    "DarkColorNode": DarkColorNode,
+    "DarkColorStroke": DarkColorStroke,
+    "SaveImageWithAlpha": SaveImageWithAlpha,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "DarkColorNode": "暗色提取",
+    "DarkColorStroke": "暗部取色描边",
+    "SaveImageWithAlpha": "保存透明PNG",
 }
